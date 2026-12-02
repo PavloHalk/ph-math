@@ -568,6 +568,60 @@ export function* randomIntSeededGenerator(start = 1, end = 10, seed = 1, max = 1
 }
 
 /**
+ * Fibonacci sequence. Each number is a sum of two previous numbers.
+ * 
+ * @param amount
+ * @return {Generator<number, void, *>}
+ */
+export function* fibonacci(amount = Number.MAX_SAFE_INTEGER) {
+	if (!Number.isInteger(amount) || amount < 2) {
+		throw new RangeError('Amount should be an integer number above or equal 2.');
+	}
+	
+	let counter = 1;
+	let current = 1;
+	let previous = 0;
+	
+	if (counter++ === 1) yield 0;
+	
+	while (counter <= amount && isFinite(counter) && isFinite(current)) {
+		counter++;
+		yield current;
+		
+		[previous, current] = [current, current + previous];
+	}
+}
+
+/**
+ * Tribinacci sequence. Each number is a sum of three previous numbers.
+ * 
+ * @param amount
+ * @return {Generator<number, void, *>}
+ */
+export function* tribonacci(amount = Number.MAX_SAFE_INTEGER) {
+	if (!Number.isInteger(amount) || amount < 3) {
+		throw new RangeError('Amount should be an integer number above or equal 3.');
+	}
+
+	let counter = 1;
+	let current = 1;
+	let previous = 0;
+	let beforePrevious = 0;
+	
+	while (counter < 3) {
+		counter++;
+		yield 0;
+	}
+
+	while (counter <= amount && isFinite(counter) && isFinite(current)) {
+		counter++;
+		yield current;
+		
+		[beforePrevious, previous, current] = [previous, current, current + previous + beforePrevious];
+	}
+}
+
+/**
  * Greatest Common Divisor
  * (for two values)
  * Internal function. Use gcd() outside the module.
