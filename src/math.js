@@ -488,6 +488,15 @@ export function root(n, e = 2) {
 	return Math.abs(value - Math.round(value)) < eps ? Math.round(value) : value;
 }
 
+export function round(n, decimals = 0) {
+	if (typeof n !== 'number') throw new TypeError('Rounding number should be a number type.');
+	if (typeof decimals !== 'number') throw new TypeError('Decimals should be an number.');
+	if (!Number.isInteger(decimals)) throw new RangeError('Decimals should be an integer number.');
+	if (decimals < 0) throw new RangeError('Decimals should be an integer number above or equal zero.');
+	
+	return Math.round(n * 10**decimals) / (10**decimals);
+}
+
 /**
  * Returns a random integer number in the range form start to end.
  *
