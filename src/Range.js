@@ -1,15 +1,13 @@
-// Date		2025-12-20
-
 export default class Range {
     constructor(start, stop, step = 1) {
         if (step === 0) {
-            throw new Error("Step should not be zero");
+            throw new RangeError("Step should not be zero");
         }
 
         if (step > 0 && start > stop) {
-            throw new Error("For positive step, start value should not be greater than stop value.");
+            throw new RangeError("For positive step, start value should not be greater than stop value.");
         } else if (step < 0 && start < stop) {
-            throw new Error("For negative step, stop value should not be greater than start value.");
+            throw new RangeError("For negative step, stop value should not be greater than start value.");
         }
 
         this.start = start;
