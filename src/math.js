@@ -13,11 +13,10 @@ export function squareEquation(a, b, c) {
 		result.x2 = ((-b) - Math.sqrt(result.discriminant)) / (2 * a);
 		return result;
 	} else if (result.discriminant === 0) {
-		result.x1 = (-b) / (2 * a);
-		result.x2 = undefined;
+		result.x2 = result.x1 = (-b) / (2 * a);
 		return result;
 	} else {
-		result.x1 = result.x2 = 'Complex';
+		result.x2 = result.x1 = 'Complex';
 		return result;
 	}
 }
@@ -152,6 +151,15 @@ export function arrayProduct(arr) {
 	return p;
 }
 
+/**
+ * Converts decimal number to binary (string).
+ * 
+ * @param x
+ * @return {string}
+ * 
+ * @deprecated This function is deprecated and will be removed.
+ * Use variable.toString(2) instead.
+ */
 export function decToBin(x) {
 	x = Math.abs(x);
 	let bin = [];
@@ -593,7 +601,7 @@ export function* fibonacci(amount = Number.MAX_SAFE_INTEGER) {
 }
 
 /**
- * Tribinacci sequence. Each number is a sum of three previous numbers.
+ * Tribonacci sequence. Each number is a sum of three previous numbers.
  * 
  * @param amount
  * @return {Generator<number, void, *>}
