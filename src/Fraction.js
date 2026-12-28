@@ -1,12 +1,10 @@
-// Date		2025-12-19
-
 import { gcd, lcm, root } from './math.js';
 
 export default class Fraction {
     #numerator = 1
     #denominator = 1
 
-    constructor(numerator, denominator) {
+    constructor(numerator = 1, denominator = 1) {
         if (!Number.isInteger(numerator)) {
             throw new RangeError("Expected numerator to be an integer.");
         }
